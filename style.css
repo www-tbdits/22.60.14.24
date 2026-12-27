@@ -1,0 +1,10 @@
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff !important; }
+  .print-break { page-break-inside: avoid; }
+}
+.shift-GENERAL     { background-color: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+.shift-EVENING     { background-color: #ffedd5; color: #9a3412; border-color: #fdba74; }
+.shift-NIGHT       { background-color: #ede9fe; color: #5b21b6; border-color: #c4b5fd; }
+.shift-FRI_SPECIAL { background-color: #fef3c7; color: #92400e; border-color: #fcd34d; }
+.shift-OFF         { background-color: #fee2e2; color: #991b1b; border-color: #fca5a5; }
