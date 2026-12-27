@@ -19,7 +19,7 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
   const pass = document.getElementById("loginPassword").value.trim();
 
   btn.disabled = true;
-  btn.textContent = "Checking Firestore...";
+  btn.textContent = "Checking ...";
 
   try {
     const snap = await getDocs(collection(db, "employees"));
@@ -30,7 +30,7 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
     );
 
     if (!match) {
-      showToast("User not found in Firestore.", true);
+      showToast("User not found.", true);
     } else if (String(match.password || "") !== pass) {
       showToast("Incorrect password.", true);
     } else {
