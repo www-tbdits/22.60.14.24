@@ -145,12 +145,11 @@ async function loadFromFirestore() {
     state.submissions = subSnap.docs.map(d => d.data()).sort((a, b) => (b.id || "").localeCompare(a.id || ""));
     state.roster = rosterSnap.docs.map(d => d.data());
 
-    // সিলেক্টেড মাসের রোস্টার না থাকলে অটো তৈরি করে Firestore-এ সেভ করবে
     await ensureMonthRosterExists(activeMonth);
     renderAll();
   } catch (err) {
     console.error(err);
-    showToast("Failed to load data from Firestore.", true);
+    showToast("Failed to load data.", true);
   }
 }
 
@@ -202,7 +201,7 @@ document.getElementById("changePasswordForm").addEventListener("submit", async (
     currentUser.password = newPass;
     sessionStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
     window.closePasswordModal();
-    showToast("Password updated in Firestore!");
+    showToast("Password updated!");
   } catch (err) {
     console.error(err);
     showToast("Failed to update password.", true);
@@ -282,7 +281,7 @@ window.deleteEmployee = async (id) => {
     await deleteDoc(doc(db, "employees", id));
     state.employees = state.employees.filter(e => e.id !== id);
     renderAll();
-    showToast("Employee removed from Firestore.");
+    showToast("Employee removed.");
   } catch (err) {
     console.error(err);
     showToast("Delete failed.", true);
@@ -306,7 +305,7 @@ document.getElementById("employeeForm").addEventListener("submit", async (e) => 
     state.employees = editId ? state.employees.map(emp => emp.id === editId ? record : emp) : [...state.employees.filter(x => x.id !== record.id), record];
     window.resetEmployeeForm();
     renderAll();
-    showToast("Employee saved to Firestore.");
+    showToast("Employee saved.");
   } catch (err) {
     console.error(err);
     showToast("Failed to save employee.", true);
@@ -331,7 +330,7 @@ document.getElementById("timingsForm").addEventListener("submit", async (e) => {
     await setDoc(doc(db, "settings", "timings"), state.timings);
     window.renderRosterTable();
     window.renderEmployeeHome();
-    showToast("Shift timings saved to Firestore.");
+    showToast("Shift timings saved.");
   } catch (err) {
     console.error(err);
     showToast("Failed to save timings.", true);
@@ -537,7 +536,7 @@ document.getElementById("submissionForm").addEventListener("submit", async (e) =
     window.renderMyReport();
     window.renderEmployeeHome();
     renderMatrix();
-    showToast("Duty submitted & saved to Firestore!");
+    showToast("Duty submitted !");
   } catch (err) {
     console.error(err);
     showToast("Submission failed.", true);
@@ -556,7 +555,7 @@ window.approveSubmission = async (id) => {
     window.renderMyReport();
     window.renderEmployeeHome();
     renderMatrix();
-    showToast("Submission approved in Firestore.");
+    showToast("Submission approved.");
   } catch (err) {
     console.error(err);
     showToast("Approval failed.", true);
